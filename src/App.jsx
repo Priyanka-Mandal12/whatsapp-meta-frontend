@@ -1,10 +1,13 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+﻿import { Navigate, Route, Routes } from "react-router-dom";
 import {Toaster} from "react-hot-toast";
 
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import ClientManagement from "./pages/ClientManagement";
 import AddClient from "./pages/AddClient";
+import ClientDetails from "./pages/ClientDetails";
+import EditClient from "./pages/EditClient";
+import AdminSettings from "./pages/AdminSettings";
 
 function App() {
   return (
@@ -58,6 +61,24 @@ function App() {
         element={<AddClient />}
       />
 
+
+      {/* Full client details */}
+      <Route
+        path="/admin/clients/:id"
+        element={<ClientDetails />}
+      />
+
+      {/* Edit client */}
+      <Route
+        path="/admin/clients/:id/edit"
+        element={<EditClient />}
+      />
+      {/* Admin Settings */}
+      <Route
+        path="/admin/settings"
+        element={<AdminSettings />}
+      />
+
       {/* Unknown routes */}
       <Route
         path="*"
@@ -70,3 +91,7 @@ function App() {
 }
 
 export default App;
+
+
+
+

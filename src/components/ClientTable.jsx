@@ -1,4 +1,5 @@
-import { Eye, ChevronLeft, ChevronRight } from "lucide-react";
+﻿import { Eye, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function StatusBadge({ status }) {
   const styles = {
@@ -8,6 +9,7 @@ function StatusBadge({ status }) {
     Connected: "bg-emerald-50 text-emerald-700",
     Disconnected: "bg-rose-50 text-rose-700",
   };
+
 
   return (
     <span
@@ -27,6 +29,8 @@ function ClientTable({
   onPageChange,
   onViewClient,
 }) {
+  const navigate = useNavigate();
+
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
 
@@ -159,6 +163,16 @@ function ClientTable({
                       className="rounded-lg p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-700"
                     >
                       <Eye size={18} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/admin/clients/${client.id}`)}
+                      aria-label={`Open full details for ${client.name}`}
+                      title="Open full client details"
+                      className="ml-1 rounded-lg p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-700"
+                    >
+                      <ExternalLink size={18} />
                     </button>
 
                   </td>

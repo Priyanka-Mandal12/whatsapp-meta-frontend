@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -31,7 +31,7 @@ function Sidebar({
     {
       name: "Settings",
       icon: Settings,
-      path: null,
+      path: "/admin/settings",
     },
   ];
 
