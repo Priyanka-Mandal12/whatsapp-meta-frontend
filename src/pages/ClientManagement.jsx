@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { Plus, Users, UserCheck, Sparkles } from "lucide-react";
 
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
@@ -12,25 +12,18 @@ import { getClients } from "../data/clientStorage";
 const ClientManagement = () => {
   const navigate = useNavigate();
 
-  // Load clients from localStorage
   const [clients] = useState(() => getClients());
 
-  // Search and filter states
   const [search, setSearch] = useState("");
   const [onboardingFilter, setOnboardingFilter] = useState("All");
   const [whatsappFilter, setWhatsappFilter] = useState("All");
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const clientsPerPage = 5;
 
-  // Modal state
   const [selectedClient, setSelectedClient] = useState(null);
-
-  // Mobile sidebar state
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  // Filter clients
   const filteredClients = useMemo(() => {
     return clients.filter((client) => {
       const searchValue = search.trim().toLowerCase();
@@ -57,7 +50,6 @@ const ClientManagement = () => {
     });
   }, [clients, search, onboardingFilter, whatsappFilter]);
 
-  // Pagination calculations
   const totalPages = Math.max(
     1,
     Math.ceil(filteredClients.length / clientsPerPage)
@@ -70,7 +62,6 @@ const ClientManagement = () => {
     startIndex + clientsPerPage
   );
 
-  // Clear all filters
   const handleClearFilters = () => {
     setSearch("");
     setOnboardingFilter("All");
@@ -78,80 +69,133 @@ const ClientManagement = () => {
     setCurrentPage(1);
   };
 
-  // Handle search
   const handleSearchChange = (value) => {
     setSearch(value);
     setCurrentPage(1);
   };
 
-  // Handle onboarding filter
   const handleOnboardingChange = (value) => {
     setOnboardingFilter(value);
     setCurrentPage(1);
   };
 
-  // Handle WhatsApp filter
   const handleWhatsappChange = (value) => {
     setWhatsappFilter(value);
     setCurrentPage(1);
   };
 
-  // Handle pagination
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
     }
   };
 
+  const activeClients = clients.filter(
+    (client) =>
+      String(client.onboardingStatus || "").trim().toLowerCase() ===
+      "completed"
+  ).length;
+
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F5F8F7]">
       <Sidebar
         activeItem="Clients"
         isMobileOpen={isMobileOpen}
         onClose={() => setIsMobileOpen(false)}
       />
 
-      <div className="lg:pl-64">
+      <div className="min-h-screen lg:pl-64">
         <Topbar
           title="Client Management"
           onMenuClick={() => setIsMobileOpen(true)}
         />
 
-        <main className="p-4 sm:p-6 lg:p-8">
-          {/* Page Header */}
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <main className="mx-auto w-full max-w-[1440px] px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
+          {/* Page heading */}
+          <section className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8EAE2] bg-white px-3 py-1.5">
+                <Users size={13} className="text-[#0D9488]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#398477]">
+                  Client Workspace
+                </span>
+              </div>
+
+              <h1 className="text-2xl font-bold tracking-tight text-[#172B2A] sm:text-3xl">
                 Client Management
               </h1>
 
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-[#82918A]">
                 Manage and monitor all your clients in one place.
               </p>
             </div>
 
             <button
+              type="button"
               onClick={() => navigate("/admin/clients/add")}
-              className="flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
+              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-[#0D9488] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0D9488]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0B8178] sm:self-center"
             >
-              <Plus size={18} />
+              <Plus size={18} strokeWidth={2.3} />
               Add Client
             </button>
-          </div>
+          </section>
 
-          {/* Client Count */}
-          <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-sm text-slate-500">
-              Total Clients
-            </p>
+          {/* Client overview cards */}
+          <section className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[#E3ECE7] bg-white p-5 shadow-[0_2px_12px_rgba(18,60,58,0.035)] sm:p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-[13px] font-semibold text-[#82918A]">
+                    Total Clients
+                  </p>
 
-            <h2 className="mt-1 text-2xl font-bold text-slate-900">
-              {clients.length}
-            </h2>
-          </div>
+                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#172B2A]">
+                    {clients.length}
+                  </h2>
 
-          {/* Search and Filters */}
-          <div className="mb-5">
+                  <p className="mt-2 text-xs text-[#98A49F]">
+                    All registered clients
+                  </p>
+                </div>
+
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F4F0] text-[#0D9488]">
+                  <Users size={22} />
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E3ECE7] bg-white p-5 shadow-[0_2px_12px_rgba(18,60,58,0.035)] sm:p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-[13px] font-semibold text-[#82918A]">
+                    Active Clients
+                  </p>
+
+                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#172B2A]">
+                    {activeClients}
+                  </h2>
+
+                  <p className="mt-2 text-xs text-[#98A49F]">
+                    Clients with completed onboarding
+                  </p>
+                </div>
+
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF7F0] text-[#21865B]">
+                  <UserCheck size={22} />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Search and filters */}
+          <section className="mb-5">
+            <div className="mb-3 flex items-center gap-2">
+              <Sparkles size={15} className="text-[#0D9488]" />
+              <h2 className="text-sm font-bold text-[#263B35]">
+                Search and Filters
+              </h2>
+            </div>
+
             <ClientFilters
               search={search}
               setSearch={handleSearchChange}
@@ -161,9 +205,9 @@ const ClientManagement = () => {
               setWhatsappFilter={handleWhatsappChange}
               onClear={handleClearFilters}
             />
-          </div>
+          </section>
 
-          {/* Client Table */}
+          {/* Client table */}
           <ClientTable
             clients={currentClients}
             currentPage={currentPage}
@@ -172,13 +216,19 @@ const ClientManagement = () => {
             onViewClient={setSelectedClient}
           />
 
-          {/* Client Details Modal */}
+          {/* Client details modal */}
           {selectedClient && (
             <ClientDetailsModal
               client={selectedClient}
               onClose={() => setSelectedClient(null)}
             />
           )}
+
+          <footer className="mt-9 border-t border-[#E3EBE7] pt-5">
+            <p className="text-center text-xs text-[#98A49F] sm:text-left">
+              Copyright 2026 Waflow Business Automation. All rights reserved.
+            </p>
+          </footer>
         </main>
       </div>
     </div>
