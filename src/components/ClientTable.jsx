@@ -1,4 +1,4 @@
-import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+﻿import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function StatusBadge({ status }) {
@@ -29,13 +29,19 @@ function ClientTable({
   currentPage,
   totalPages,
   onPageChange,
-  onViewClient,
 }) {
   const navigate = useNavigate();
 
+  const formatDate = (date) =>
+    new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-[#E3EBE7] bg-white shadow-[0_8px_30px_rgba(18,60,58,0.04)]">
-      <div className="flex items-center justify-between border-b border-[#EDF1EF] px-5 py-5 sm:px-6">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#E3EBE7] bg-white shadow-[0_8px_30px_rgba(18,60,58,0.04)]">
+      <div className="flex items-center justify-between border-b border-[#EDF1EF] px-4 py-4 sm:px-6 sm:py-5">
         <div>
           <h3 className="text-base font-bold text-[#203B36]">
             All Clients
@@ -46,7 +52,106 @@ function ClientTable({
         </div>
       </div>
 
-      <div className="w-full">
+      {/* Mobile and tablet card layout */}
+      <div className="space-y-3 p-3 sm:p-4 xl:hidden">
+        {clients.length > 0 ? (
+          clients.map((client) => (
+            <div
+              key={client.id}
+              className="min-w-0 rounded-xl border border-[#E5EEEA] bg-[#FCFDFC] p-3 sm:p-4"
+            >
+              <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D9EAE2] bg-gradient-to-br from-[#E7F3ED] to-[#D2E9DD] text-xs font-bold text-[#17695A]">
+                    {client.name
+                      .split(" ")
+                      .map((word) => word[0])
+                      .slice(0, 2)
+                      .join("")}
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="break-words text-sm font-bold text-[#30483F]">
+                      {client.name}
+                    </h4>
+                    <p className="mt-0.5 break-words text-xs text-[#82918B]">
+                      {client.company}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(`/admin/clients/${client.id}`)}
+                  aria-label={`Open full details for ${client.name}`}
+                  title="Open full client details"
+                  className="shrink-0 rounded-xl border border-[#B9DED0] bg-[#EAF5EF] p-2.5 text-[#087F70] shadow-sm transition hover:border-[#8CC9B5] hover:bg-[#DCEFE7] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30"
+                >
+                  <ExternalLink size={16} />
+                </button>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EDF1EF] pt-3 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                    Email
+                  </p>
+                  <p className="mt-1 break-all text-xs text-[#60736A]">
+                    {client.email}
+                  </p>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                    Phone
+                  </p>
+                  <p className="mt-1 break-words text-xs text-[#60736A]">
+                    {client.phone}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                    WhatsApp
+                  </p>
+                  <div className="mt-1">
+                    <StatusBadge status={client.whatsappStatus} />
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                    Onboarding
+                  </p>
+                  <div className="mt-1">
+                    <StatusBadge status={client.onboardingStatus} />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                    Created Date
+                  </p>
+                  <p className="mt-1 text-xs text-[#60736A]">
+                    {formatDate(client.createdDate)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="px-4 py-12 text-center">
+            <p className="text-sm font-bold text-[#344B44]">
+              No clients found
+            </p>
+            <p className="mt-2 text-xs text-[#98A69F]">
+              Try changing your search or filter criteria.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop table layout */}
+      <div className="hidden w-full xl:block">
         <table className="w-full table-fixed text-left">
           <colgroup>
             <col className="w-[16%]" />
@@ -124,19 +229,11 @@ function ClientTable({
                   </td>
 
                   <td className="break-words px-2 py-4 text-[10px] font-medium text-[#82918B] sm:px-3 sm:text-xs">
-                    {new Date(`${client.createdDate}T00:00:00`).toLocaleDateString(
-                      "en-IN",
-                      {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                      }
-                    )}
+                    {formatDate(client.createdDate)}
                   </td>
 
                   <td className="px-2 py-4 pr-6 sm:px-3 sm:pr-8">
-                    <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
-
+                    <div className="flex items-center justify-center">
                       <button
                         type="button"
                         onClick={() => navigate(`/admin/clients/${client.id}`)}
@@ -153,11 +250,9 @@ function ClientTable({
             ) : (
               <tr>
                 <td colSpan="8" className="px-6 py-14 text-center">
-
-                  <p className="mt-4 text-sm font-bold text-[#344B44]">
+                  <p className="text-sm font-bold text-[#344B44]">
                     No clients found
                   </p>
-
                   <p className="mt-2 text-xs text-[#98A69F]">
                     Try changing your search or filter criteria.
                   </p>
@@ -168,8 +263,9 @@ function ClientTable({
         </table>
       </div>
 
-      <div className="flex flex-col items-center justify-between gap-4 border-t border-[#EDF1EF] bg-[#FCFDFC] px-5 py-4 sm:flex-row sm:px-6">
-        <p className="text-xs font-medium text-[#82918B]">
+      {/* Pagination */}
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-[#EDF1EF] bg-[#FCFDFC] px-4 py-4 sm:flex-row sm:px-6">
+        <p className="text-center text-xs font-medium text-[#82918B]">
           Showing {clients.length} clients on this page
         </p>
 
