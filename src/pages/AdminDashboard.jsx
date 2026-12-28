@@ -1,6 +1,6 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Plus, X } from "lucide-react";
+import { Plus, X, LayoutDashboard, Sparkles } from "lucide-react";
 
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
@@ -19,24 +19,20 @@ function AdminDashboard() {
   const [clients] = useState(() => getClients());
   const [selectedClient, setSelectedClient] = useState(null);
 
-  // Show a message for features that will be built later.
   const handlePlaceholderClick = (section) => {
     setNotice(
       `${section} module will be available in the upcoming development step.`
     );
   };
 
-  // Open Client Management.
   const handleViewAll = () => {
     navigate("/admin/clients");
   };
 
-  // Open the selected client's details.
   const handleViewClient = (client) => {
     setSelectedClient(client);
   };
 
-  // Count client statuses without relying on static dashboard numbers.
   const countStatus = (field, status) => {
     return clients.filter(
       (client) =>
@@ -53,58 +49,56 @@ function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb]">
-
-      {/* Sidebar */}
+    <div className="min-h-screen bg-[#F5F8F7]">
       <Sidebar
         isMobileOpen={isMobileOpen}
         onClose={() => setIsMobileOpen(false)}
         onPlaceholderClick={handlePlaceholderClick}
+        activeItem="Dashboard"
       />
 
-      {/* Main content area */}
       <div className="min-h-screen lg:pl-64">
-
-        {/* Top navigation */}
         <Topbar
           onMenuClick={() => setIsMobileOpen(true)}
+          title="Dashboard"
         />
 
-        <main className="mx-auto max-w-[1600px] p-5 sm:p-8">
-
+        <main className="mx-auto w-full max-w-[1440px] px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
           {/* Welcome section */}
-          <section className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <section className="mb-9 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8EAE2] bg-white px-3 py-1.5">
+                <LayoutDashboard size={13} className="text-[#0D9488]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#398477]">
+                  Workspace Overview
+                </span>
+              </div>
 
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal-700">
-                Workspace Overview
-              </p>
-
-              <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-[#172B2A] sm:text-3xl">
                 Welcome back, Admin
               </h1>
 
-              <p className="mt-2 text-sm text-slate-500">
-                Here's what's happening with your business today.
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#82918A]">
+                Here's what's happening with your business today. Monitor
+                client activity and manage your WhatsApp workspace.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => navigate("/admin/clients/add")}
-              className="flex items-center justify-center gap-2 self-start rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-teal-900/10 transition hover:-translate-y-0.5 hover:bg-teal-800 sm:self-center"
+              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-[#0D9488] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0D9488]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0B8178] hover:shadow-xl sm:self-center"
             >
-              <Plus size={18} />
+              <Plus size={18} strokeWidth={2.3} />
               Add Client
             </button>
-
           </section>
 
           {/* Notice message */}
           {notice && (
             <div
               role="status"
-              className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-teal-100 bg-teal-50 px-4 py-3 text-sm text-teal-800"
+              className="mb-7 flex items-center justify-between gap-3 rounded-xl border border-[#CBE7DC] bg-[#EFF8F3] px-4 py-3.5 text-sm text-[#246B5D]"
             >
               <p>{notice}</p>
 
@@ -112,30 +106,33 @@ function AdminDashboard() {
                 type="button"
                 onClick={() => setNotice("")}
                 aria-label="Dismiss notification"
-                className="shrink-0 rounded-lg p-1 hover:bg-teal-100"
+                className="shrink-0 rounded-lg p-1.5 transition hover:bg-[#DCEFE5]"
               >
                 <X size={17} />
               </button>
             </div>
           )}
 
-          {/* Statistics section */}
+          {/* Business overview */}
           <section className="mb-9">
-
-            <div className="mb-5 flex items-center justify-between">
+            <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold tracking-tight text-[#203B36]">
                   Business Overview
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-500">
-                  Key performance indicators
+                <p className="mt-1 text-xs text-[#91A098]">
+                  Key performance indicators for your workspace
                 </p>
+              </div>
+
+              <div className="inline-flex w-fit items-center gap-2 rounded-lg bg-white px-3 py-2 text-[11px] font-medium text-[#71847B] ring-1 ring-[#E5EEEA]">
+                <Sparkles size={13} className="text-[#0D9488]" />
+                Live workspace summary
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
               {dashboardStats.map((stat) => (
                 <StatCard
                   key={stat.title}
@@ -147,9 +144,7 @@ function AdminDashboard() {
                   color={stat.color}
                 />
               ))}
-
             </div>
-
           </section>
 
           {/* Recent clients */}
@@ -162,23 +157,21 @@ function AdminDashboard() {
           </section>
 
           {/* Footer */}
-          <footer className="mt-8 border-t border-slate-200 pt-5 text-center sm:text-left">
-            <p className="text-xs text-slate-400">
-              © 2026 Waflow Business Automation. All rights reserved.
+          <footer className="mt-9 border-t border-[#E3EBE7] pt-5">
+            <p className="text-center text-xs text-[#98A49F] sm:text-left">
+              Copyright 2026 Waflow Business Automation. All rights reserved.
             </p>
           </footer>
-
         </main>
       </div>
 
-      {/* Client Details Modal */}
+      {/* Client details modal */}
       {selectedClient && (
         <ClientDetailsModal
           client={selectedClient}
           onClose={() => setSelectedClient(null)}
         />
       )}
-
     </div>
   );
 }

@@ -1,22 +1,24 @@
-﻿import { Eye, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function StatusBadge({ status }) {
   const styles = {
-    Completed: "bg-emerald-50 text-emerald-700",
-    "In Progress": "bg-blue-50 text-blue-700",
-    Pending: "bg-orange-50 text-orange-700",
-    Connected: "bg-emerald-50 text-emerald-700",
-    Disconnected: "bg-rose-50 text-rose-700",
+    Completed: "border-[#CDEBDD] bg-[#EAF7EF] text-[#16804A]",
+    "In Progress": "border-[#D5E6F5] bg-[#EFF6FC] text-[#3676A8]",
+    Pending: "border-[#F3E2C1] bg-[#FFF8E9] text-[#A66A16]",
+    Connected: "border-[#CDEBDD] bg-[#EAF7EF] text-[#16804A]",
+    Disconnected: "border-[#F4D5D5] bg-[#FFF1F1] text-[#B94B4B]",
   };
-
 
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold ${
-        styles[status] || "bg-slate-100 text-slate-600"
+      className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[10px] font-semibold ${
+        styles[status] || "border-[#E5EBE8] bg-[#F3F6F4] text-[#687A71]"
       }`}
     >
+      <span className="mr-1.5 flex items-center">
+        <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      </span>
       {status}
     </span>
   );
@@ -32,118 +34,96 @@ function ClientTable({
   const navigate = useNavigate();
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-      {/* Table header */}
-      <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5 sm:px-6">
-
+    <div className="w-full overflow-hidden rounded-2xl border border-[#E3EBE7] bg-white shadow-[0_8px_30px_rgba(18,60,58,0.04)]">
+      <div className="flex items-center justify-between border-b border-[#EDF1EF] px-5 py-5 sm:px-6">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#203B36]">
             All Clients
           </h3>
-
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#91A099]">
             Manage your registered clients
           </p>
         </div>
-
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
-
-        <table className="w-full min-w-[1050px] text-left">
+      <div className="w-full">
+        <table className="w-full table-fixed text-left">
+          <colgroup>
+            <col className="w-[16%]" />
+            <col className="w-[13%]" />
+            <col className="w-[17%]" />
+            <col className="w-[12%]" />
+            <col className="w-[12%]" />
+            <col className="w-[12%]" />
+            <col className="w-[11%]" />
+            <col className="w-[7%]" />
+          </colgroup>
 
           <thead>
-            <tr className="bg-slate-50">
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Client
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Company
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Email
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Phone
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                WhatsApp
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Onboarding
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Created Date
-              </th>
-
-              <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Action
-              </th>
-
+            <tr className="border-b border-[#E9EFEC] bg-[#F7FAF8]">
+              {[
+                "Client",
+                "Company",
+                "Email",
+                "Phone",
+                "WhatsApp",
+                "Onboarding",
+                "Created Date",
+                "Action",
+              ].map((heading) => (
+                <th
+                  key={heading}
+                  className="break-words px-2 py-4 text-[9px] font-bold uppercase tracking-wide text-[#84958D] sm:px-3 sm:text-[10px]"
+                >
+                  {heading}
+                </th>
+              ))}
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-100">
-
+          <tbody className="divide-y divide-[#EDF1EF]">
             {clients.length > 0 ? (
-
               clients.map((client) => (
-
                 <tr
                   key={client.id}
-                  className="transition hover:bg-slate-50"
+                  className="transition-colors duration-150 hover:bg-[#F8FBF9]"
                 >
-
-                  <td className="whitespace-nowrap px-5 py-4">
-
-                    <div className="flex items-center gap-3">
-
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-xs font-bold text-teal-700">
+                  <td className="px-2 py-4 sm:px-3">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <div className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D9EAE2] bg-gradient-to-br from-[#E7F3ED] to-[#D2E9DD] text-[10px] font-bold text-[#17695A] sm:flex">
                         {client.name
                           .split(" ")
                           .map((word) => word[0])
                           .slice(0, 2)
                           .join("")}
                       </div>
-
-                      <span className="text-sm font-semibold text-slate-800">
+                      <span className="break-words text-xs font-semibold text-[#30483F]">
                         {client.name}
                       </span>
-
                     </div>
-
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                  <td className="break-words px-2 py-4 text-xs font-medium text-[#60736A] sm:px-3">
                     {client.company}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                  <td className="break-all px-2 py-4 text-[11px] text-[#71827A] sm:px-3 sm:text-xs">
                     {client.email}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                  <td className="break-words px-2 py-4 text-[11px] text-[#71827A] sm:px-3 sm:text-xs">
                     {client.phone}
                   </td>
 
-                  <td className="px-5 py-4">
+                  <td className="px-2 py-4 sm:px-3">
                     <StatusBadge status={client.whatsappStatus} />
                   </td>
 
-                  <td className="px-5 py-4">
+                  <td className="px-2 py-4 sm:px-3">
                     <StatusBadge status={client.onboardingStatus} />
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-4 text-xs text-slate-500">
+                  <td className="break-words px-2 py-4 text-[10px] font-medium text-[#82918B] sm:px-3 sm:text-xs">
                     {new Date(`${client.createdDate}T00:00:00`).toLocaleDateString(
                       "en-IN",
                       {
@@ -154,77 +134,57 @@ function ClientTable({
                     )}
                   </td>
 
-                  <td className="px-5 py-4">
+                  <td className="px-2 py-4 pr-6 sm:px-3 sm:pr-8">
+                    <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
 
-                    <button
-                      type="button"
-                      onClick={() => onViewClient(client)}
-                      aria-label={`View ${client.name}`}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-700"
-                    >
-                      <Eye size={18} />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/admin/clients/${client.id}`)}
-                      aria-label={`Open full details for ${client.name}`}
-                      title="Open full client details"
-                      className="ml-1 rounded-lg p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-700"
-                    >
-                      <ExternalLink size={18} />
-                    </button>
-
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/admin/clients/${client.id}`)}
+                        aria-label={`Open full details for ${client.name}`}
+                        title="Open full client details"
+                        className="mx-1 cursor-pointer rounded-xl border border-[#B9DED0] bg-[#EAF5EF] p-2 text-[#087F70] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#8CC9B5] hover:bg-[#DCEFE7] hover:text-[#075E55] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30"
+                      >
+                        <ExternalLink size={16} />
+                      </button>
+                    </div>
                   </td>
-
                 </tr>
-
               ))
-
             ) : (
-
               <tr>
                 <td colSpan="8" className="px-6 py-14 text-center">
 
-                  <p className="text-sm font-semibold text-slate-700">
+                  <p className="mt-4 text-sm font-bold text-[#344B44]">
                     No clients found
                   </p>
 
-                  <p className="mt-2 text-xs text-slate-400">
+                  <p className="mt-2 text-xs text-[#98A69F]">
                     Try changing your search or filter criteria.
                   </p>
-
                 </td>
               </tr>
-
             )}
-
           </tbody>
-
         </table>
-
       </div>
 
-      {/* Pagination */}
-      <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-100 px-5 py-4 sm:flex-row sm:px-6">
-
-        <p className="text-xs text-slate-500">
+      <div className="flex flex-col items-center justify-between gap-4 border-t border-[#EDF1EF] bg-[#FCFDFC] px-5 py-4 sm:flex-row sm:px-6">
+        <p className="text-xs font-medium text-[#82918B]">
           Showing {clients.length} clients on this page
         </p>
 
         <div className="flex items-center gap-2">
-
           <button
             type="button"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
             aria-label="Previous page"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl border border-[#DFE9E5] bg-white p-2.5 text-[#60736A] transition hover:border-[#BFD9CE] hover:bg-[#EDF6F1] hover:text-[#0D9488] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft size={17} />
           </button>
 
-          <span className="px-3 text-xs font-semibold text-slate-700">
+          <span className="min-w-[110px] text-center text-xs font-bold text-[#476057]">
             Page {currentPage} of {totalPages}
           </span>
 
@@ -233,15 +193,12 @@ function ClientTable({
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
             aria-label="Next page"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl border border-[#DFE9E5] bg-white p-2.5 text-[#60736A] transition hover:border-[#BFD9CE] hover:bg-[#EDF6F1] hover:text-[#0D9488] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight size={17} />
           </button>
-
         </div>
-
       </div>
-
     </div>
   );
 }

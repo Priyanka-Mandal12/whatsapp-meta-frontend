@@ -1,218 +1,188 @@
-import { ArrowRight, Eye } from "lucide-react";
+﻿import { ArrowRight, Eye } from "lucide-react";
 
-function StatusBadge({ status, type }) {
-  const statusStyles = {
-    Completed: "bg-emerald-50 text-emerald-700",
-    "In Progress": "bg-blue-50 text-blue-700",
-    Pending: "bg-orange-50 text-orange-700",
-    Connected: "bg-emerald-50 text-emerald-700",
-    Disconnected: "bg-rose-50 text-rose-700",
-    "Not Connected": "bg-rose-50 text-rose-700",
+function StatusBadge({ status }) {
+  const styles = {
+    Completed: "bg-[#E8F6EF] text-[#21865B] ring-[#CDEBDD]",
+    "In Progress": "bg-[#EDF4FF] text-[#4779C7] ring-[#D9E7FC]",
+    Pending: "bg-[#FFF5E8] text-[#B97829] ring-[#F6E5CA]",
+    Connected: "bg-[#E8F6EF] text-[#21865B] ring-[#CDEBDD]",
+    Disconnected: "bg-[#FFF0F0] text-[#C45B5B] ring-[#F5DADA]",
+    "Not Connected": "bg-[#FFF0F0] text-[#C45B5B] ring-[#F5DADA]",
   };
 
-  const className =
-    statusStyles[status] || "bg-slate-100 text-slate-600";
+  const currentStatus = status || "Not Set";
+  const style =
+    styles[currentStatus] ||
+    "bg-[#F1F4F2] text-[#687771] ring-[#E4EAE6]";
 
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold ${className}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold ring-1 ring-inset ${style}`}
     >
-      {type === "whatsapp" && (
-        <span className="mr-1.5">●</span>
-      )}
-
-      {status || "Not Set"}
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      {currentStatus}
     </span>
   );
 }
 
-// Generate initials from the client's name.
-function getInitials(name) {
-  if (!name || !name.trim()) {
-    return "CL";
-  }
-
+function getInitials(name = "") {
   return name
     .trim()
     .split(/\s+/)
+    .filter(Boolean)
     .slice(0, 2)
-    .map((word) => word[0])
-    .join("")
-    .toUpperCase();
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "CL";
 }
 
 function RecentClients({ clients = [], onViewAll, onViewClient }) {
-  // Sort by creation date and show the five newest clients.
   const recentClients = [...clients]
-    .sort((a, b) => {
-      const dateA = Date.parse(a.createdDate || "") || 0;
-      const dateB = Date.parse(b.createdDate || "") || 0;
-
-      return dateB - dateA;
-    })
+    .sort(
+      (a, b) =>
+        new Date(b.createdDate || 0).getTime() -
+        new Date(a.createdDate || 0).getTime()
+    )
     .slice(0, 5);
 
+  const formatDate = (date) => {
+    if (!date) return "-";
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) return "-";
+
+    return parsedDate.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-      {/* Table heading */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
-
+    <section className="overflow-hidden rounded-2xl border border-[#E6EEEA] bg-white shadow-[0_2px_12px_rgba(18,60,58,0.035)]">
+      <div className="flex flex-col gap-3 border-b border-[#EDF1EF] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold tracking-tight text-[#172B2A]">
             Recent Clients
           </h3>
-
-          <p className="mt-1 text-xs text-slate-500">
-            Recently added clients to your workspace
+          <p className="mt-1 text-xs text-[#899790]">
+            A quick overview of your latest client activity
           </p>
         </div>
 
         <button
           type="button"
           onClick={onViewAll}
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold text-teal-700 transition hover:bg-teal-50"
+          className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#DCEAE4] bg-[#F5FAF7] px-4 py-2.5 text-xs font-semibold text-[#167568] transition hover:border-[#BBDCCF] hover:bg-[#EAF5EF]"
         >
-          View All
+          View All Clients
           <ArrowRight size={15} />
         </button>
-
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
+      {recentClients.length === 0 ? (
+        <div className="flex flex-col items-center justify-center px-5 py-14 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF7F3] text-[#0D9488]">
+            <Eye size={23} />
+          </div>
 
-        <table className="w-full min-w-[850px] text-left">
+          <h4 className="text-sm font-semibold text-[#263B35]">
+            No clients yet
+          </h4>
 
-          <thead>
-            <tr className="bg-slate-50">
-
-              <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Client
-              </th>
-
-              <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Company
-              </th>
-
-              <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                WhatsApp
-              </th>
-
-              <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Onboarding
-              </th>
-
-              <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Created Date
-              </th>
-
-              <th className="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Action
-              </th>
-
-            </tr>
-          </thead>
-
-          <tbody className="divide-y divide-slate-100">
-
-            {recentClients.length > 0 ? (
-              recentClients.map((client) => (
-                <tr
-                  key={client.id}
-                  className="transition hover:bg-slate-50/80"
-                >
-
-                  {/* Client information */}
-                  <td className="whitespace-nowrap px-6 py-4">
-
-                    <div className="flex items-center gap-3">
-
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-xs font-bold text-teal-700">
-                        {getInitials(client.name)}
-                      </div>
-
-                      <div>
-                        <p className="text-sm font-semibold text-slate-800">
-                          {client.name}
-                        </p>
-
-                        <p className="mt-1 text-xs text-slate-400">
-                          {client.email}
-                        </p>
-                      </div>
-
-                    </div>
-
-                  </td>
-
-                  {/* Company */}
-                  <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-600">
-                    {client.company}
-                  </td>
-
-                  {/* WhatsApp status */}
-                  <td className="px-6 py-4">
-                    <StatusBadge
-                      status={client.whatsappStatus}
-                      type="whatsapp"
-                    />
-                  </td>
-
-                  {/* Onboarding status */}
-                  <td className="px-6 py-4">
-                    <StatusBadge
-                      status={client.onboardingStatus}
-                      type="onboarding"
-                    />
-                  </td>
-
-                  {/* Date */}
-                  <td className="whitespace-nowrap px-6 py-4 text-xs font-medium text-slate-500">
-                    {client.createdDate || "—"}
-                  </td>
-
-                  {/* View action */}
-                  <td className="px-6 py-4">
-                    <button
-                      type="button"
-                      onClick={() => onViewClient?.(client)}
-                      aria-label={`View ${client.name}`}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-700"
+          <p className="mt-1 max-w-xs text-xs leading-relaxed text-[#98A49F]">
+            Your recently added clients will appear here once you start
+            managing your workspace.
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[850px] border-collapse text-left">
+              <thead>
+                <tr className="bg-[#F8FAF9]">
+                  {[
+                    "Client",
+                    "Company",
+                    "WhatsApp",
+                    "Onboarding",
+                    "Created Date",
+                    "Action",
+                  ].map((heading) => (
+                    <th
+                      key={heading}
+                      className="whitespace-nowrap px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#84938C] sm:px-6"
                     >
-                      <Eye size={17} />
-                    </button>
-                  </td>
-
+                      {heading}
+                    </th>
+                  ))}
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td
-                  colSpan={6}
-                  className="px-6 py-10 text-center text-sm text-slate-400"
-                >
-                  No clients have been added yet.
-                </td>
-              </tr>
-            )}
+              </thead>
 
-          </tbody>
+              <tbody className="divide-y divide-[#EEF2F0]">
+                {recentClients.map((client) => (
+                  <tr
+                    key={client.id}
+                    className="transition-colors hover:bg-[#FAFCFB]"
+                  >
+                    <td className="px-5 py-4 sm:px-6">
+                      <div className="flex min-w-[190px] items-center gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5EAE2] bg-gradient-to-br from-[#E6F3ED] to-[#D2E9DE] text-xs font-bold text-[#176B5C]">
+                          {getInitials(client.name)}
+                        </div>
 
-        </table>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[#263B35]">
+                            {client.name || "Unnamed Client"}
+                          </p>
+                          <p className="mt-0.5 truncate text-xs text-[#98A49F]">
+                            {client.email || "-"}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
 
-      </div>
+                    <td className="px-5 py-4 text-sm font-medium text-[#52645C] sm:px-6">
+                      {client.company || "-"}
+                    </td>
 
-      {/* Table footer */}
-      <div className="border-t border-slate-100 px-6 py-4">
+                    <td className="px-5 py-4 sm:px-6">
+                      <StatusBadge status={client.whatsappStatus} />
+                    </td>
 
-        <p className="text-xs text-slate-400">
-          Showing {recentClients.length} recent clients
-        </p>
+                    <td className="px-5 py-4 sm:px-6">
+                      <StatusBadge status={client.onboardingStatus} />
+                    </td>
 
-      </div>
+                    <td className="whitespace-nowrap px-5 py-4 text-xs font-medium text-[#778780] sm:px-6">
+                      {formatDate(client.createdDate)}
+                    </td>
 
-    </div>
+                    <td className="px-5 py-4 sm:px-6">
+                      <button
+                        type="button"
+                        onClick={() => onViewClient?.(client)}
+                        aria-label={`View ${client.name || "client"} details`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2ECE7] bg-white text-[#398477] transition hover:border-[#B9DCCF] hover:bg-[#EFF8F3] hover:text-[#0D766A]"
+                      >
+                        <Eye size={17} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="border-t border-[#EDF1EF] px-5 py-3.5 sm:px-6">
+            <p className="text-xs font-medium text-[#91A098]">
+              Showing {recentClients.length} recent{" "}
+              {recentClients.length === 1 ? "client" : "clients"}
+            </p>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 

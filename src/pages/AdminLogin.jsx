@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -143,10 +143,10 @@ function AdminLogin() {
   };
 
   return (
-    <main className="flex min-h-screen bg-[#f4f6fb]">
+    <main className="flex min-h-screen bg-[#F5F8F7]">
 
       {/* LEFT BRANDING SECTION */}
-      <section className="relative hidden min-h-screen w-[48%] flex-col overflow-hidden bg-[#101d2d] px-12 py-10 text-white lg:flex xl:px-16">
+      <section className="relative hidden min-h-screen w-[48%] flex-col overflow-hidden bg-[#123C3A] px-12 py-10 text-white lg:flex xl:px-16">
 
         {/* Background decoration */}
         <div className="auth-grid absolute inset-0 opacity-60" />
@@ -398,7 +398,7 @@ function AdminLogin() {
             {/* Submit button */}
             <button
               type="submit"
-              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#0f766e] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-teal-900/10 transition hover:-translate-y-0.5 hover:bg-[#115e59] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-teal-600/20"
+              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#123C3A] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-teal-900/10 transition hover:-translate-y-0.5 hover:bg-[#0D514B] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-teal-600/20"
             >
               Sign in to dashboard
 
