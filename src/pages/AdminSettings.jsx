@@ -19,7 +19,6 @@ function AdminSettings() {
   const [passwords, setPasswords] = useState({
     current: "",
     newPassword: "",
-    confirm: "",
   });
 
   const handlePasswordChange = (event) => {
@@ -34,22 +33,13 @@ function AdminSettings() {
   const handlePasswordSubmit = (event) => {
     event.preventDefault();
 
-    if (
-      !passwords.current ||
-      !passwords.newPassword ||
-      !passwords.confirm
-    ) {
+    if (!passwords.current || !passwords.newPassword) {
       toast.error("Please complete all password fields.");
       return;
     }
 
     if (passwords.newPassword.length < 8) {
       toast.error("New password must contain at least 8 characters.");
-      return;
-    }
-
-    if (passwords.newPassword !== passwords.confirm) {
-      toast.error("New password and confirmation do not match.");
       return;
     }
 
@@ -64,7 +54,6 @@ function AdminSettings() {
     setPasswords({
       current: "",
       newPassword: "",
-      confirm: "",
     });
   };
 
@@ -261,30 +250,6 @@ function AdminSettings() {
                     <ShieldCheck size={13} />
                     Use at least 8 characters.
                   </p>
-                </div>
-
-                <div>
-                  <label htmlFor="confirm" className={labelClass}>
-                    Confirm New Password
-                  </label>
-
-                  <div className="relative">
-                    <LockKeyhole
-                      size={17}
-                      className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#91A69D]"
-                    />
-
-                    <input
-                      id="confirm"
-                      name="confirm"
-                      type="password"
-                      autoComplete="new-password"
-                      value={passwords.confirm}
-                      onChange={handlePasswordChange}
-                      placeholder="Re-enter new password"
-                      className={`${inputClass} pl-11`}
-                    />
-                  </div>
                 </div>
 
                 <div className="flex items-start gap-3 rounded-xl border border-[#F1DFB9] bg-[#FFFAEF] px-4 py-3">
