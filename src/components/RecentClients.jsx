@@ -97,7 +97,80 @@ function RecentClients({ clients = [], onViewAll, onViewClient }) {
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <div className="space-y-3 p-3 sm:p-4 xl:hidden">
+            {recentClients.map((client) => (
+              <article
+                key={client.id}
+                className="min-w-0 rounded-xl border border-[#E5EEEA] bg-[#FCFDFC] p-4"
+              >
+                <div className="flex min-w-0 items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5EAE2] bg-gradient-to-br from-[#E6F3ED] to-[#D2E9DE] text-xs font-bold text-[#176B5C]">
+                      {getInitials(client.name)}
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-semibold text-[#263B35]">
+                        {client.name || "Unnamed Client"}
+                      </p>
+                      <p className="mt-0.5 break-all text-xs text-[#98A49F]">
+                        {client.email || "-"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onViewClient?.(client)}
+                    aria-label={`View ${client.name || "client"} details`}
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E2ECE7] bg-white text-[#398477] transition hover:border-[#B9DCCF] hover:bg-[#EFF8F3] hover:text-[#0D766A]"
+                  >
+                    <Eye size={17} />
+                  </button>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EDF1EF] pt-3 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                      Company
+                    </p>
+                    <p className="mt-1 break-words text-xs font-medium text-[#52645C]">
+                      {client.company || "-"}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                      Created Date
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[#778780]">
+                      {formatDate(client.createdDate)}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                      WhatsApp
+                    </p>
+                    <div className="mt-1">
+                      <StatusBadge status={client.whatsappStatus} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#91A099]">
+                      Onboarding
+                    </p>
+                    <div className="mt-1">
+                      <StatusBadge status={client.onboardingStatus} />
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="hidden overflow-x-auto xl:block">
             <table className="w-full min-w-[850px] border-collapse text-left">
               <thead>
                 <tr className="bg-[#F8FAF9]">
