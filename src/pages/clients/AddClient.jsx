@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -12,9 +12,9 @@ import {
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
-import { getClients, saveClients } from "../data/clientStorage";
+import Sidebar from "../../components/layout/Sidebar";
+import Topbar from "../../components/layout/Topbar";
+import { getClients, saveClients } from "../../services/clientService";
 
 const AddClient = () => {
   const navigate = useNavigate();

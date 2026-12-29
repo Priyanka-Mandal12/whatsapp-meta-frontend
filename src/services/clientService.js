@@ -1,4 +1,4 @@
-import { clientsData } from "./clientsData";
+﻿import { clientsData } from "../data/clientsData";
 
 const STORAGE_KEY = "waflow_clients";
 

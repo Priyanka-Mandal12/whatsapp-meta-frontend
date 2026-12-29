@@ -1,15 +1,15 @@
-﻿import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Plus, X, LayoutDashboard, Sparkles } from "lucide-react";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
-import StatCard from "../components/StatCard";
-import RecentClients from "../components/RecentClients";
-import ClientDetailsModal from "../components/ClientDetailsModal";
+import Sidebar from "../../components/layout/Sidebar";
+import Topbar from "../../components/layout/Topbar";
+import StatCard from "../../features/admin/StatCard";
+import RecentClients from "../../features/clients/RecentClients";
+import ClientDetailsModal from "../../features/clients/ClientDetailsModal";
 
-import { dashboardStats } from "../data/dashboardData";
-import { getClients } from "../data/clientStorage";
+import { dashboardStats } from "../../data/dashboardData";
+import { getClients } from "../../services/clientService";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ function AdminDashboard() {
   };
 
   const handleViewAll = () => {
-    navigate("/admin/clients");
+    navigate("/admin/clients#all-clients");
   };
 
   const handleViewClient = (client) => {
