@@ -1,29 +1,5 @@
-﻿import { ArrowRight, Eye } from "lucide-react";
-
-function StatusBadge({ status }) {
-  const styles = {
-    Completed: "bg-[#E8F6EF] text-[#21865B] ring-[#CDEBDD]",
-    "In Progress": "bg-[#EDF4FF] text-[#4779C7] ring-[#D9E7FC]",
-    Pending: "bg-[#FFF5E8] text-[#B97829] ring-[#F6E5CA]",
-    Connected: "bg-[#E8F6EF] text-[#21865B] ring-[#CDEBDD]",
-    Disconnected: "bg-[#FFF0F0] text-[#C45B5B] ring-[#F5DADA]",
-    "Not Connected": "bg-[#FFF0F0] text-[#C45B5B] ring-[#F5DADA]",
-  };
-
-  const currentStatus = status || "Not Set";
-  const style =
-    styles[currentStatus] ||
-    "bg-[#F1F4F2] text-[#687771] ring-[#E4EAE6]";
-
-  return (
-    <span
-      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold ring-1 ring-inset ${style}`}
-    >
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {currentStatus}
-    </span>
-  );
-}
+import { ArrowRight, Eye } from "lucide-react";
+import StatusBadge from "../../components/common/StatusBadge";
 
 function getInitials(name = "") {
   return name
@@ -153,7 +129,7 @@ function RecentClients({ clients = [], onViewAll, onViewClient }) {
                       WhatsApp
                     </p>
                     <div className="mt-1">
-                      <StatusBadge status={client.whatsappStatus} />
+                      <StatusBadge status={client.whatsappStatus} variant="recent" />
                     </div>
                   </div>
 
@@ -162,7 +138,7 @@ function RecentClients({ clients = [], onViewAll, onViewClient }) {
                       Onboarding
                     </p>
                     <div className="mt-1">
-                      <StatusBadge status={client.onboardingStatus} />
+                      <StatusBadge status={client.onboardingStatus} variant="recent" />
                     </div>
                   </div>
                 </div>
@@ -220,11 +196,11 @@ function RecentClients({ clients = [], onViewAll, onViewClient }) {
                     </td>
 
                     <td className="px-5 py-4 sm:px-6">
-                      <StatusBadge status={client.whatsappStatus} />
+                      <StatusBadge status={client.whatsappStatus} variant="recent" />
                     </td>
 
                     <td className="px-5 py-4 sm:px-6">
-                      <StatusBadge status={client.onboardingStatus} />
+                      <StatusBadge status={client.onboardingStatus} variant="recent" />
                     </td>
 
                     <td className="whitespace-nowrap px-5 py-4 text-xs font-medium text-[#778780] sm:px-6">

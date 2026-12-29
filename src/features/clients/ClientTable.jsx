@@ -1,28 +1,6 @@
-﻿import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import StatusBadge from "../../components/common/StatusBadge";
 import { useNavigate } from "react-router-dom";
-
-function StatusBadge({ status }) {
-  const styles = {
-    Completed: "border-[#CDEBDD] bg-[#EAF7EF] text-[#16804A]",
-    "In Progress": "border-[#D5E6F5] bg-[#EFF6FC] text-[#3676A8]",
-    Pending: "border-[#F3E2C1] bg-[#FFF8E9] text-[#A66A16]",
-    Connected: "border-[#CDEBDD] bg-[#EAF7EF] text-[#16804A]",
-    Disconnected: "border-[#F4D5D5] bg-[#FFF1F1] text-[#B94B4B]",
-  };
-
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[10px] font-semibold ${
-        styles[status] || "border-[#E5EBE8] bg-[#F3F6F4] text-[#687A71]"
-      }`}
-    >
-      <span className="mr-1.5 flex items-center">
-        <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      </span>
-      {status}
-    </span>
-  );
-}
 
 function ClientTable({
   clients,
@@ -114,7 +92,7 @@ function ClientTable({
                     WhatsApp
                   </p>
                   <div className="mt-1">
-                    <StatusBadge status={client.whatsappStatus} />
+                    <StatusBadge status={client.whatsappStatus} variant="table" />
                   </div>
                 </div>
 
@@ -123,7 +101,7 @@ function ClientTable({
                     Onboarding
                   </p>
                   <div className="mt-1">
-                    <StatusBadge status={client.onboardingStatus} />
+                    <StatusBadge status={client.onboardingStatus} variant="table" />
                   </div>
                 </div>
 
@@ -221,11 +199,11 @@ function ClientTable({
                   </td>
 
                   <td className="px-2 py-4 sm:px-3">
-                    <StatusBadge status={client.whatsappStatus} />
+                    <StatusBadge status={client.whatsappStatus} variant="table" />
                   </td>
 
                   <td className="px-2 py-4 sm:px-3">
-                    <StatusBadge status={client.onboardingStatus} />
+                    <StatusBadge status={client.onboardingStatus} variant="table" />
                   </td>
 
                   <td className="break-words px-2 py-4 text-[10px] font-medium text-[#82918B] sm:px-3 sm:text-xs">

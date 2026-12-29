@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -9,53 +9,32 @@ import {
   Phone,
   FileText,
   AlertCircle,
-  LoaderCircle,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
-import { getClients, saveClients } from "../data/clientStorage";
+import Sidebar from "../../components/layout/Sidebar";
+import Topbar from "../../components/layout/Topbar";
+import { getClients, saveClients } from "../../services/clientService";
 
 const EditClient = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [client, setClient] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const client = getClients().find(
+    (item) => String(item.id) === String(id)
+  ) || null;
 
-  const [formData, setFormData] = useState({
-    name: "",
-    company: "",
-    email: "",
-    phone: "",
-    businessName: "",
-    notes: "",
-  });
+  const [formData, setFormData] = useState(() => ({
+    name: client?.name || "",
+    company: client?.company || "",
+    email: client?.email || "",
+    phone: client?.phone || "",
+    businessName: client?.businessName || "",
+    notes: client?.notes || "",
+  }));
 
   const [errors, setErrors] = useState({});
-
-  useEffect(() => {
-    const existingClients = getClients();
-    const foundClient = existingClients.find(
-      (item) => String(item.id) === String(id)
-    );
-
-    if (foundClient) {
-      setClient(foundClient);
-      setFormData({
-        name: foundClient.name || "",
-        company: foundClient.company || "",
-        email: foundClient.email || "",
-        phone: foundClient.phone || "",
-        businessName: foundClient.businessName || "",
-        notes: foundClient.notes || "",
-      });
-    }
-
-    setLoading(false);
-  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -224,16 +203,7 @@ const EditClient = () => {
     </div>
   );
 
-  if (loading) {
-    return pageShell(
-      <main className="flex min-h-[70vh] items-center justify-center p-6">
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E4ECE8] bg-white px-6 py-5 text-sm font-medium text-[#61756D] shadow-sm">
-          <LoaderCircle size={20} className="animate-spin text-[#0D9488]" />
-          Loading client information...
-        </div>
-      </main>
-    );
-  }
+
 
   if (!client) {
     return pageShell(

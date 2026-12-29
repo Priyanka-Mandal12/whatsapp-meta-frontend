@@ -11,8 +11,8 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
+import Sidebar from "../../components/layout/Sidebar";
+import Topbar from "../../components/layout/Topbar";
 
 function AdminSettings() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -46,7 +46,7 @@ function AdminSettings() {
     toast(
       "Password updates require backend authentication. No changes were saved.",
       {
-        icon: "ℹ️",
+        icon: "\u2139\uFE0F",
         duration: 4000,
       }
     );

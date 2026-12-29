@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Plus, Users, UserCheck, Sparkles } from "lucide-react";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
-import ClientFilters from "../components/ClientFilters";
-import ClientTable from "../components/ClientTable";
-import ClientDetailsModal from "../components/ClientDetailsModal";
-import { getClients } from "../data/clientStorage";
+import Sidebar from "../../components/layout/Sidebar";
+import Topbar from "../../components/layout/Topbar";
+import ClientFilters from "../../features/clients/ClientFilters";
+import ClientTable from "../../features/clients/ClientTable";
+import ClientDetailsModal from "../../features/clients/ClientDetailsModal";
+import { getClients } from "../../services/clientService";
 
 const ClientManagement = () => {
   const navigate = useNavigate();
@@ -208,13 +208,15 @@ const ClientManagement = () => {
           </section>
 
           {/* Client table */}
-          <ClientTable
+          <section id="all-clients" className="scroll-mt-6">
+            <ClientTable
             clients={currentClients}
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={handlePageChange}
             onViewClient={setSelectedClient}
-          />
+            />
+          </section>
 
           {/* Client details modal */}
           {selectedClient && (
