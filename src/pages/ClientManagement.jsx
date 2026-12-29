@@ -19,7 +19,7 @@ const ClientManagement = () => {
   const [whatsappFilter, setWhatsappFilter] = useState("All");
 
   const [currentPage, setCurrentPage] = useState(1);
-  const clientsPerPage = 5;
+  const clientsPerPage = 10;
 
   const [selectedClient, setSelectedClient] = useState(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
