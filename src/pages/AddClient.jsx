@@ -7,7 +7,6 @@ import {
   Building2,
   Mail,
   Phone,
-  BriefcaseBusiness,
   FileText,
   UserPlus,
 } from "lucide-react";
@@ -27,7 +26,6 @@ const AddClient = () => {
     company: "",
     email: "",
     phone: "",
-    businessName: "",
     notes: "",
   });
 
@@ -52,10 +50,6 @@ const AddClient = () => {
 
     if (!formData.name.trim()) {
       newErrors.name = "Client name is required.";
-    }
-
-    if (!formData.company.trim()) {
-      newErrors.company = "Company name is required.";
     }
 
     if (!formData.email.trim()) {
@@ -109,7 +103,6 @@ const AddClient = () => {
       company: formData.company.trim(),
       email: formData.email.trim(),
       phone: formData.phone.trim(),
-      businessName: formData.businessName.trim(),
       notes: formData.notes.trim(),
       whatsappStatus: "Not Connected",
       onboardingStatus: "Pending",
@@ -245,7 +238,7 @@ const AddClient = () => {
                   {/* Company Name */}
                   <div>
                     <label htmlFor="company" className={labelClass}>
-                      Company Name *
+                      Company Name
                     </label>
 
                     <div className="relative">
@@ -261,9 +254,6 @@ const AddClient = () => {
                       />
                     </div>
 
-                    {errors.company && (
-                      <p className={errorClass}>{errors.company}</p>
-                    )}
                   </div>
 
                   {/* Email */}
@@ -312,29 +302,6 @@ const AddClient = () => {
                     {errors.phone && (
                       <p className={errorClass}>{errors.phone}</p>
                     )}
-                  </div>
-
-                  {/* Business Name */}
-                  <div className="sm:col-span-2">
-                    <label htmlFor="businessName" className={labelClass}>
-                      Business Name
-                    </label>
-
-                    <div className="relative">
-                      <BriefcaseBusiness
-                        size={17}
-                        className={fieldIconClass}
-                      />
-                      <input
-                        id="businessName"
-                        type="text"
-                        name="businessName"
-                        value={formData.businessName}
-                        onChange={handleChange}
-                        placeholder="Enter business name (optional)"
-                        className={`${inputClass} pl-11`}
-                      />
-                    </div>
                   </div>
 
                   {/* Notes */}
