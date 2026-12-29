@@ -146,7 +146,7 @@ function AdminLogin() {
     <main className="flex min-h-screen bg-[#F5F8F7]">
 
       {/* LEFT BRANDING SECTION */}
-      <section className="relative hidden min-h-screen w-[48%] flex-col overflow-hidden bg-[#123C3A] px-12 py-10 text-white lg:flex xl:px-16">
+      <section className="relative hidden min-h-screen w-[48%] flex-col overflow-hidden bg-[#123C3A] px-12 py-10 text-white xl:flex xl:px-16">
 
         {/* Background decoration */}
         <div className="auth-grid absolute inset-0 opacity-60" />
@@ -227,12 +227,12 @@ function AdminLogin() {
       </section>
 
       {/* RIGHT LOGIN SECTION */}
-      <section className="flex min-h-screen w-full items-center justify-center px-5 py-10 sm:px-8 lg:w-[52%] lg:px-14">
+      <section className="flex min-h-screen w-full items-center justify-center px-5 py-10 sm:px-8 xl:w-[52%] xl:px-14">
 
         <div className="w-full max-w-[470px]">
 
           {/* Mobile logo */}
-          <div className="mb-12 lg:hidden">
+          <div className="mb-12 xl:hidden">
             <BrandLogo />
           </div>
 
