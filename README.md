@@ -24,7 +24,6 @@ whatsapp-meta-frontend/
 ├── public/
 │
 ├── src/
-│   ├── assets/
 │   │
 │   ├── components/
 │   │   ├── common/
